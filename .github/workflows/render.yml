@@ -27,7 +27,7 @@ jobs:
         run: |
           S=$(( ${{ matrix.i }} * 88 )); E=$(( S + 87 )); [ $E -gt 1742 ] && E=1742
           mkdir -p out
-          npx remotion render src/index.ts Preview out/chunk_$(printf %02d ${{ matrix.i }}).mp4 --frames=$S-$E --muted --codec=h264 --crf=18 --gl=swangle --concurrency=2
+          npx remotion render src/index.ts Preview out/chunk_$(printf %02d ${{ matrix.i }}).mp4 --frames=$S-$E --muted --codec=h264 --crf=18 --gl=swangle --concurrency=2 --timeout=280000
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.i }}
