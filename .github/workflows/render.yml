@@ -1,0 +1,41 @@
+name: Render video
+on:
+  workflow_dispatch:
+    inputs:
+      size:
+        description: 'Preview = 540x960 | Video = 1080x1920'
+        type: choice
+        options: [Preview, Video]
+        default: Preview
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      VIDEO: 05_peter_afterlife
+      REMOTION_LOOK: lite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unzip the project
+        run: unzip -q peter-afterlife-repo.zip
+      - name: Browser libraries
+        working-directory: peter-afterlife-repo/code
+        run: sudo apt-get update && sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libgbm1 libpango-1.0-0 libcairo2
+      - name: Install
+        working-directory: peter-afterlife-repo/code
+        run: npm install --no-audit --no-fund
+      - name: Checks
+        working-directory: peter-afterlife-repo/code
+        run: npm run gates
+      - name: Render
+        working-directory: peter-afterlife-repo/code
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts ${{ inputs.size }} out/peters_afterlife_${{ inputs.size }}.mp4 --codec h264 --crf 18 --timeout=240000 --gl=swangle --concurrency=4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: peters-afterlife-${{ inputs.size }}
+          path: peter-afterlife-repo/code/out/peters_afterlife_${{ inputs.size }}.mp4
