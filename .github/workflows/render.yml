@@ -1,7 +1,7 @@
-name: Render Shadow Quit
+name: Render Ancient Clock
 on: workflow_dispatch
 env:
-  VIDEO: 05_shadow_quit
+  VIDEO: 06_ancient_clock
 jobs:
   chunks:
     runs-on: ubuntu-latest
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,7 +25,7 @@ jobs:
       - name: Render chunk
         working-directory: kit/code
         run: |
-          S=$(( ${{ matrix.i }} * 88 )); E=$(( S + 87 )); [ $E -gt 1742 ] && E=1742
+          S=$(( ${{ matrix.i }} * 88 )); E=$(( S + 87 )); [ $E -gt 2082 ] && E=2082
           mkdir -p out
           npx remotion render src/index.ts Preview out/chunk_$(printf %02d ${{ matrix.i }}).mp4 --frames=$S-$E --muted --codec=h264 --crf=18 --gl=swangle --concurrency=2 --timeout=280000
       - uses: actions/upload-artifact@v4
@@ -46,6 +46,6 @@ jobs:
           VOICE=$(find kit -name voice.wav | head -n1)
           cd parts && for f in $(ls chunk_*.mp4 | sort); do echo "file '$f'" >> list.txt; done
           ffmpeg -y -f concat -safe 0 -i list.txt -c copy video_only.mp4
-          ffmpeg -y -i video_only.mp4 -i "../$VOICE" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ../Shadow_Quit_FULL.mp4
+          ffmpeg -y -i video_only.mp4 -i "../$VOICE" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ../Ancient_Clock_FULL.mp4
       - uses: actions/upload-artifact@v4
-        with: {name: Shadow_Quit_FULL, path: Shadow_Quit_FULL.mp4}
+        with: {name: Ancient_Clock_FULL, path: Ancient_Clock_FULL.mp4}
