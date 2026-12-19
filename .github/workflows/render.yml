@@ -51,6 +51,10 @@ jobs:
           pattern: part-*
           path: parts
           merge-multiple: true
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
       - name: Join and add the voice
         run: |
           cd parts
