@@ -53,9 +53,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack devil-heaven-short.zip (only if the project is still zipped)
         run: |
-          if [ -f devil-heaven-short.zip ] && [ ! -f package-lock.json ]; then unzip -q -o devil-heaven-short.zip && (cd devil-heaven-short && tar cf - --exclude=.github .) | tar xf - && rm -rf devil-heaven-short; fi
+          ZIP=$(ls devil-heaven-short*.zip 2>/dev/null | head -1)
+          echo "zip found: ${ZIP:-none}"
+          if [ -n "$ZIP" ] && [ ! -f package-lock.json ]; then rm -rf /tmp/unz && mkdir /tmp/unz && unzip -q -o "$ZIP" -d /tmp/unz && (cd /tmp/unz/devil-heaven-short && tar cf - --exclude=.github .) | tar xf -; fi
           ls -la
-          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put devil-heaven-short.zip in the ROOT of the repo (not inside a folder) and do not rename it."; exit 1; fi
+          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put the project zip (devil-heaven-short.zip, a name like 'devil-heaven-short (1).zip' also works) in the ROOT of the repo."; exit 1; fi
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -86,9 +88,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack devil-heaven-short.zip (only if the project is still zipped)
         run: |
-          if [ -f devil-heaven-short.zip ] && [ ! -f package-lock.json ]; then unzip -q -o devil-heaven-short.zip && (cd devil-heaven-short && tar cf - --exclude=.github .) | tar xf - && rm -rf devil-heaven-short; fi
+          ZIP=$(ls devil-heaven-short*.zip 2>/dev/null | head -1)
+          echo "zip found: ${ZIP:-none}"
+          if [ -n "$ZIP" ] && [ ! -f package-lock.json ]; then rm -rf /tmp/unz && mkdir /tmp/unz && unzip -q -o "$ZIP" -d /tmp/unz && (cd /tmp/unz/devil-heaven-short && tar cf - --exclude=.github .) | tar xf -; fi
           ls -la
-          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put devil-heaven-short.zip in the ROOT of the repo (not inside a folder) and do not rename it."; exit 1; fi
+          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put the project zip (devil-heaven-short.zip, a name like 'devil-heaven-short (1).zip' also works) in the ROOT of the repo."; exit 1; fi
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -120,9 +124,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack devil-heaven-short.zip (only if the project is still zipped)
         run: |
-          if [ -f devil-heaven-short.zip ] && [ ! -f package-lock.json ]; then unzip -q -o devil-heaven-short.zip && (cd devil-heaven-short && tar cf - --exclude=.github .) | tar xf - && rm -rf devil-heaven-short; fi
+          ZIP=$(ls devil-heaven-short*.zip 2>/dev/null | head -1)
+          echo "zip found: ${ZIP:-none}"
+          if [ -n "$ZIP" ] && [ ! -f package-lock.json ]; then rm -rf /tmp/unz && mkdir /tmp/unz && unzip -q -o "$ZIP" -d /tmp/unz && (cd /tmp/unz/devil-heaven-short && tar cf - --exclude=.github .) | tar xf -; fi
           ls -la
-          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put devil-heaven-short.zip in the ROOT of the repo (not inside a folder) and do not rename it."; exit 1; fi
+          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put the project zip (devil-heaven-short.zip, a name like 'devil-heaven-short (1).zip' also works) in the ROOT of the repo."; exit 1; fi
       - uses: actions/download-artifact@v4
         with:
           pattern: 'frames-*'
@@ -149,9 +155,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack devil-heaven-short.zip (only if the project is still zipped)
         run: |
-          if [ -f devil-heaven-short.zip ] && [ ! -f package-lock.json ]; then unzip -q -o devil-heaven-short.zip && (cd devil-heaven-short && tar cf - --exclude=.github .) | tar xf - && rm -rf devil-heaven-short; fi
+          ZIP=$(ls devil-heaven-short*.zip 2>/dev/null | head -1)
+          echo "zip found: ${ZIP:-none}"
+          if [ -n "$ZIP" ] && [ ! -f package-lock.json ]; then rm -rf /tmp/unz && mkdir /tmp/unz && unzip -q -o "$ZIP" -d /tmp/unz && (cd /tmp/unz/devil-heaven-short && tar cf - --exclude=.github .) | tar xf -; fi
           ls -la
-          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put devil-heaven-short.zip in the ROOT of the repo (not inside a folder) and do not rename it."; exit 1; fi
+          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put the project zip (devil-heaven-short.zip, a name like 'devil-heaven-short (1).zip' also works) in the ROOT of the repo."; exit 1; fi
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -215,9 +223,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack devil-heaven-short.zip (only if the project is still zipped)
         run: |
-          if [ -f devil-heaven-short.zip ] && [ ! -f package-lock.json ]; then unzip -q -o devil-heaven-short.zip && (cd devil-heaven-short && tar cf - --exclude=.github .) | tar xf - && rm -rf devil-heaven-short; fi
+          ZIP=$(ls devil-heaven-short*.zip 2>/dev/null | head -1)
+          echo "zip found: ${ZIP:-none}"
+          if [ -n "$ZIP" ] && [ ! -f package-lock.json ]; then rm -rf /tmp/unz && mkdir /tmp/unz && unzip -q -o "$ZIP" -d /tmp/unz && (cd /tmp/unz/devil-heaven-short && tar cf - --exclude=.github .) | tar xf -; fi
           ls -la
-          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put devil-heaven-short.zip in the ROOT of the repo (not inside a folder) and do not rename it."; exit 1; fi
+          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then echo "::error::Project files not found. Put the project zip (devil-heaven-short.zip, a name like 'devil-heaven-short (1).zip' also works) in the ROOT of the repo."; exit 1; fi
       - uses: actions/download-artifact@v4
         with:
           pattern: 'chunk-*'
